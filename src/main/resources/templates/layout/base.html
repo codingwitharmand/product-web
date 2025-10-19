@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Product App</title>
+</head>
+<body th:fragment="base(content)">
+<div th:replace="~{layout/fragment/header :: header}"></div>
+<main>
+    <div class="container" th:insert="${content}"></div>
+</main>
+<div th:replace="~{layout/fragment/footer :: footer}"></div>
+</body>
+</html>

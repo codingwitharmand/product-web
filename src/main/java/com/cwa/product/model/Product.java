@@ -1,4 +1,4 @@
 package com.cwa.product.model;
 
-public record Product(String name, Double price) {
+public record Product(Long id, String name, String description, Double price) {
 }

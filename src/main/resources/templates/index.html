@@ -5,13 +5,9 @@
     <title>Product App</title>
 </head>
 <body>
-<h1>Product App</h1>
-<p th:if="${message}" th:text="${message}"></p>
-<button th:if="${displayButton}" onclick="alert('Hello World!')">Click Me</button>
-<ul>
-    <li th:each="product : ${products}">
-        <span th:text="${product.name}"></span> - <span th:text="${product.price + '€'}"></span>
-    </li>
-</ul>
+<section>
+    <h2>Welcome to the Product App!</h2>
+    <p><a href="/products">Go to Products</a></p>
+</section>
 </body>
 </html>
