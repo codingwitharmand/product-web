@@ -66,4 +66,9 @@ public class ProductController {
         products.add(product);
         return "redirect:/products";
     }
+
+    @GetMapping("/server-error")
+    public String serverError() {
+        throw new RuntimeException("Something went wrong");
+    }
 }

@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>500 Internal Server Error</title>
+</head>
+<body>
+<h1>500 - Server Error ⚙️</h1>
+<p>Oops! Something went wrong on our end. We are working to fix it.</p>
+
+<div th:if="${trace}">
+    <pre th:text="${trace}">Error details will appear here if debugging is enabled.</pre>
+</div>
+
+<a th:href="@{/}">Go to Home Page</a>
+</body>
+</html>

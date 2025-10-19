@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>404 Not Found</title>
+</head>
+<body>
+<h1>404 - Page Not Found 🧐</h1>
+<p>We can't seem to find the page you're looking for. It might have been moved or deleted.</p>
+
+<div th:if="${path}">
+    <p>Resource: <code th:text="${path}">/non-existent-path</code></p>
+</div>
+
+<a th:href="@{/}">Go to Home Page</a>
+</body>
+</html>
