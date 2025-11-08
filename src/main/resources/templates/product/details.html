@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout/base :: base(~{::body})}">
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout/base :: base(~{::body}, 'Product Details')}">
 <body>
 <div th:fragment="content" th:if="${product}">
     <h2 th:text="${product.name}">Product name</h2>
