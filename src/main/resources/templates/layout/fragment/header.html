@@ -1,5 +1,15 @@
 <div th:fragment="header">
-    <header style="background: #333; color: white; padding: 1rem;">
-        <h1>🛍 Product App</h1>
+    <header class="site-header">
+        <div class="container header-inner">
+            <a href="/" class="brand" style="text-decoration:none; color:inherit;">
+                <span class="logo">🛍</span>
+                <span>Product App</span>
+            </a>
+            <nav class="nav">
+                <a href="/">Home</a>
+                <a href="/products">Products</a>
+                <a href="/products/new">New</a>
+            </nav>
+        </div>
     </header>
 </div>

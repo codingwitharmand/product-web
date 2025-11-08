@@ -1,35 +1,42 @@
 <!DOCTYPE html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout/base :: base(~{::body})}">
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout/base :: base(~{::body}, 'New Product · Product App')}">
 <body>
-<div th:fragment="content">
-    <h2>New Product</h2>
-    <p th:if="${error}" style="color: red;">[[${error}]]</p>
-    <form th:action="@{/products}" method="post" th:object="${product}">
-        <div>
-            <label for="name">Name:</label>
-            <input type="text" id="name" th:field="*{name}" />
-            <p>
-                <span th:if="${#fields.hasErrors('name')}" th:errors="*{name}" style="color: red;"></span>
-            </p>
+<div th:fragment="content" class="stack">
+    <div class="spread">
+        <h2>New Product</h2>
+        <a class="btn btn-secondary" th:href="@{/products}">Back</a>
+    </div>
+
+    <div class="alert alert-error" th:if="${error}">[[${error}]]</div>
+
+    <div class="card">
+        <div class="card-body">
+            <form class="form" th:action="@{/products}" method="post" th:object="${product}">
+                <div class="field">
+                    <label for="name">Name</label>
+                    <input type="text" id="name" th:field="*{name}" />
+                    <span class="help-error" th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></span>
+                </div>
+
+                <div class="field">
+                    <label for="description">Description</label>
+                    <textarea id="description" th:field="*{description}"></textarea>
+                    <span class="help-error" th:if="${#fields.hasErrors('description')}" th:errors="*{description}"></span>
+                </div>
+
+                <div class="field">
+                    <label for="price">Price (€)</label>
+                    <input type="text" id="price" th:field="*{price}" />
+                    <span class="help-error" th:if="${#fields.hasErrors('price')}" th:errors="*{price}"></span>
+                </div>
+
+                <div class="row">
+                    <button class="btn btn-primary" type="submit">Save</button>
+                    <a class="btn btn-secondary" th:href="@{/products}">Cancel</a>
+                </div>
+            </form>
         </div>
-        <div>
-            <label for="description">Description:</label>
-            <textarea id="description" th:field="*{description}"></textarea>
-            <p>
-                <span th:if="${#fields.hasErrors('description')}" th:errors="*{description}" style="color: red;"></span>
-            </p>
-        </div>
-        <div>
-            <label for="price">Price:</label>
-            <input type="text" id="price" th:field="*{price}" />
-            <p>
-                <span th:if="${#fields.hasErrors('price')}" th:errors="*{price}" style="color: red;"></span>
-            </p>
-        </div>
-        <div>
-            <button type="submit">Save</button>
-        </div>
-    </form>
+    </div>
 </div>
 </body>
 </html>

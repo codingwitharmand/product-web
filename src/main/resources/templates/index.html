@@ -1,13 +1,16 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>Product App</title>
-</head>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout/base :: base(~{::body}, 'Home · Product App')}">
 <body>
-<section>
-    <h2>Welcome to the Product App!</h2>
-    <p><a href="/products">Go to Products</a></p>
-</section>
+<div th:fragment="content">
+    <section class="hero">
+        <div class="container">
+            <h1>Welcome to the Product App</h1>
+            <p>Browse products, view details, and add new items — all with a clean, Stripe-like UI.</p>
+            <p>
+                <a class="btn btn-primary" href="/products">View Products</a>
+            </p>
+        </div>
+    </section>
+</div>
 </body>
 </html>

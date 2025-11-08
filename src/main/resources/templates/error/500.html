@@ -1,16 +1,15 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
-<head>
-    <title>500 Internal Server Error</title>
-</head>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout/base :: base(~{::body}, '500 · Product App')}">
 <body>
-<h1>500 - Server Error ⚙️</h1>
-<p>Oops! Something went wrong on our end. We are working to fix it.</p>
+<div th:fragment="content" class="stack">
+    <h1>500 - Server Error ⚙️</h1>
+    <p>Oops! Something went wrong on our end. We are working to fix it.</p>
 
-<div th:if="${trace}">
-    <pre th:text="${trace}">Error details will appear here if debugging is enabled.</pre>
+    <div th:if="${trace}">
+        <pre th:text="${trace}">Error details will appear here if debugging is enabled.</pre>
+    </div>
+
+    <p><a class="btn btn-secondary" th:href="@{/}">Go to Home Page</a></p>
 </div>
-
-<a th:href="@{/}">Go to Home Page</a>
 </body>
 </html>

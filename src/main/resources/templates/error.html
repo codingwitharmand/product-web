@@ -1,12 +1,10 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
-<head>
-    <title>Fallback error page</title>
-</head>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout/base :: base(~{::body}, 'Error · Product App')}">
 <body>
-<h1>Fallback error page</h1>
-<p>Something went wrong. Please try again later.</p>
-
-<a th:href="@{/}">Go to Home Page</a>
+<div th:fragment="content" class="stack">
+    <h1>Fallback error page</h1>
+    <p>Something went wrong. Please try again later.</p>
+    <p><a class="btn btn-secondary" th:href="@{/}">Go to Home Page</a></p>
+</div>
 </body>
 </html>
