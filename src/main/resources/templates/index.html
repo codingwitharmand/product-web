@@ -4,10 +4,10 @@
 <div th:fragment="content">
     <section class="hero">
         <div class="container">
-            <h1>Welcome to the Product App</h1>
-            <p>Browse products, view details, and add new items — all with a clean, Stripe-like UI.</p>
+            <h1 th:text="#{home.message}">Welcome to the Product App</h1>
+            <p th:text="#{home.subtitle}">Browse products, view details, and add new items — all with a clean, Stripe-like UI.</p>
             <p>
-                <a class="btn btn-primary" href="/products">View Products</a>
+                <a class="btn btn-primary" href="/products" th:text="#{home.view-product}">View Products</a>
             </p>
         </div>
     </section>
