@@ -19,11 +19,13 @@ public class SecurityConfig {
                 .csrf(AbstractHttpConfigurer::disable)
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/", "/css/**", "/js/**", "/auth/register").permitAll()
+                        .requestMatchers("/products/new").hasRole("ADMIN")
                         .anyRequest().authenticated())
                 .formLogin(form -> form
                         .loginPage("/login")
                         .permitAll()
                 )
+                .logout(logout -> logout.logoutSuccessUrl("/"))
                 .build();
     }
 
