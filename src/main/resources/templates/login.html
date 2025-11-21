@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout/base :: base(~{::body}, 'Login · Product App')}">
+<body>
+<div th:fragment="content">
+    <div class="container" style="max-width: 520px;">
+        <div class="card">
+            <div class="card-header">Sign in</div>
+            <div class="card-body">
+                <div th:if="${param.error}" class="alert alert-error">Invalid username or password.</div>
+                <div th:if="${param.logout}" class="alert">You have been signed out.</div>
+
+                <form class="form" th:action="@{/login}" method="post">
+
+                    <div class="field">
+                        <label for="username">Username</label>
+                        <input id="username" name="username" type="text" required autofocus />
+                    </div>
+
+                    <div class="field">
+                        <label for="password">Password</label>
+                        <input id="password" name="password" type="password" required />
+                    </div>
+
+                    <div class="card-actions right">
+                        <button type="submit" class="btn btn-primary">Login</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    <p class="muted" style="text-align:center; margin-top: 16px;">Use your credentials to access protected pages.</p>
+    
+    <div class="container" style="max-width: 520px; margin-top: 24px;">
+        <a class="btn btn-secondary" href="/">Back to Home</a>
+    </div>
+</div>
+</body>
+</html>
