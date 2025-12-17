@@ -25,6 +25,10 @@ public class SecurityConfig {
                         .loginPage("/login")
                         .permitAll()
                 )
+                .oauth2Login(oauth -> oauth
+                        .loginPage("/login")
+                        .authorizationEndpoint(auth -> auth.baseUri("/oauth2/authorize"))
+                )
                 .logout(logout -> logout.logoutSuccessUrl("/"))
                 .build();
     }
