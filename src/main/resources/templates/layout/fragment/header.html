@@ -1,4 +1,4 @@
-<div th:fragment="header">
+<div th:fragment="header" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
     <header class="site-header">
         <div class="container header-inner">
             <a href="/" class="brand" style="text-decoration:none; color:inherit;">
@@ -12,7 +12,7 @@
                 <span class="muted" style="margin: 0 var(--space-4);">|</span>
                 <a href="?lang=en" title="English" aria-label="Switch to English">🇬🇧 EN</a>
                 <a href="?lang=fr" title="Français" aria-label="Passer en français">🇫🇷 FR</a>
-                <a href="/logout" th:text="#{nav.logout}">Logout</a>
+                <a sec:authorize="isAuthenticated()" href="/logout" th:text="#{nav.logout}">Logout</a>
             </nav>
         </div>
     </header>
